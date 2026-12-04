@@ -17,8 +17,8 @@ PAGES = ROOT / "site-src" / "pages"
 # ---- Business details: edit here, then rebuild -------------------------------
 SITE = "https://foodfactor.ca"
 EMAIL = "tushar@foodfactor.ca"
-PHONE_DISPLAY = None          # e.g. "(604) 555-0123"  -- None hides every phone element
-PHONE_TEL = None              # e.g. "+16045550123"
+PHONE_DISPLAY = "(236) 777-1355"
+PHONE_TEL = "+12367771355"
 BOOK_URL = "/book"            # _redirects sends this to Calendly
 CITY = "Vancouver, BC"
 # ------------------------------------------------------------------------------
@@ -158,7 +158,7 @@ def build():
         body = (body.replace("{{EMAIL}}", EMAIL).replace("{{BOOK_URL}}", BOOK_URL)
                     .replace("{{PHONE_LINK}}", phone_link())
                     .replace("{{PHONE_SEP}}", (" · " + phone_link()) if PHONE_DISPLAY else "")
-                    .replace("{{PHONE_ROW}}", (f'<div class="contact-row"><div class="lbl">Phone</div><div class="val">{phone_link()}<small>Call or text. If I am mid-session I will call back the same day.</small></div></div>' if PHONE_DISPLAY else "")))
+                    .replace("{{PHONE_ROW}}", (f'<div class="contact-row"><div class="lbl">Phone</div><div class="val">{phone_link()}<small>Call or text. If I&rsquo;m mid-session, I&rsquo;ll call back the same day.</small></div></div>' if PHONE_DISPLAY else "")))
         page = "\n".join([
             head(meta),
             f'<body class="{meta.get("body_class", "")}">',
