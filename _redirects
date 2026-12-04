@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects. Short links for emails, signatures and print.
+/book        https://calendly.com/tush-pingle/30min  302
+/call        https://calendly.com/tush-pingle/30min  302
+/meet        https://calendly.com/tush-pingle/30min  302
+/report      /sample.pdf                             302
+/audit       /services/#audit                        301
+/pricing     /services/#monthly                      301
+/index.html  /                                       301

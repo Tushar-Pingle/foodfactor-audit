@@ -1,0 +1,8 @@
+.git
+.github
+site-src
+docs
+README.md
+vercel.json
+wrangler.jsonc
+.assetsignore

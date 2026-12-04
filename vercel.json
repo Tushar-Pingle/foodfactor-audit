@@ -1,0 +1,11 @@
+{
+  "redirects": [
+    { "source": "/book", "destination": "https://calendly.com/tush-pingle/30min", "permanent": false },
+    { "source": "/call", "destination": "https://calendly.com/tush-pingle/30min", "permanent": false },
+    { "source": "/meet", "destination": "https://calendly.com/tush-pingle/30min", "permanent": false },
+    { "source": "/report", "destination": "/sample.pdf", "permanent": false },
+    { "source": "/audit", "destination": "/services/#audit", "permanent": true },
+    { "source": "/pricing", "destination": "/services/#monthly", "permanent": true }
+  ],
+  "trailingSlash": true
+}

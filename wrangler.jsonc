@@ -1,0 +1,11 @@
+// Cloudflare Workers (static assets) config. Only used if the site is deployed
+// as a Worker; a Cloudflare Pages project ignores this file.
+{
+  "name": "foodfactor",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

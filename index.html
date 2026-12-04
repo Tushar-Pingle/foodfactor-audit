@@ -1,1360 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA" class="no-js">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Profit Audit — Food Factor</title>
-<meta name="description" content="A free, in-person profit audit for Vancouver restaurants. Three findings. Real dollar impact. Delivered in seven days by Tushar Pingle." />
-
-<meta property="og:title" content="The Profit Audit — Food Factor" />
-<meta property="og:description" content="There's $40,000 a year hiding in your POS data. I'll find it in 7 days. Free." />
+<title>Food Factor — Restaurant Intelligence for Vancouver</title>
+<meta name="description" content="Food Factor reads your POS, labour, reviews, delivery and reservation data together and finds the money hiding in it. In-person restaurant consulting in Vancouver, BC." />
+<link rel="canonical" href="https://foodfactor.ca/" />
+<meta name="theme-color" content="#131F38" />
+<meta property="og:site_name" content="Food Factor" />
+<meta property="og:title" content="There&#x27;s $40,000 a year hiding in your POS data." />
+<meta property="og:description" content="Food Factor finds it in 7 days. Free Profit Audit for three founding Vancouver restaurants." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://foodfactor.ca" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-<style>
-  :root {
-    --navy: #1B2A4A;
-    --navy-deep: #131F38;
-    --navy-soft: #2A3A5F;
-    --gold: #D4A843;
-    --gold-soft: #E8C66B;
-    --gold-deep: #B8902F;
-    --sage: #6B8F71;
-    --sage-soft: #8FAE94;
-    --terra: #C85C3B;
-    --cream: #F5F1E8;
-    --cream-warm: #EFE9D8;
-    --paper: #FAF8F1;
-    --ink: #0E1729;
-    --ink-soft: #4A5468;
-    --line: rgba(212, 168, 67, 0.22);
-    --line-soft: rgba(27, 42, 74, 0.10);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-
-  body {
-    font-family: 'Inter Tight', -apple-system, sans-serif;
-    background: var(--paper);
-    color: var(--ink);
-    font-size: 17px;
-    line-height: 1.6;
-    font-weight: 400;
-    overflow-x: hidden;
-  }
-
-  .serif { font-family: 'Fraunces', Georgia, serif; }
-  .mono { font-family: 'JetBrains Mono', monospace; }
-
-  .container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
-  .container-narrow { max-width: 920px; margin: 0 auto; padding: 0 32px; }
-
-  section { padding: 120px 0; position: relative; }
-  @media (max-width: 768px) {
-    section { padding: 80px 0; }
-    .container, .container-narrow { padding: 0 24px; }
-  }
-
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 24px 32px;
-    display: flex; justify-content: space-between; align-items: center;
-    background: rgba(27, 42, 74, 0.0);
-    backdrop-filter: blur(0px);
-    transition: all 0.4s ease;
-  }
-  nav.scrolled {
-    background: rgba(19, 31, 56, 0.94);
-    backdrop-filter: blur(20px);
-    padding: 16px 32px;
-    border-bottom: 1px solid var(--line);
-  }
-  .logo {
-    font-family: 'Fraunces', serif;
-    font-size: 22px; font-weight: 500;
-    color: var(--cream);
-    letter-spacing: -0.01em;
-    text-decoration: none;
-  }
-  .logo span { color: var(--gold); }
-
-  .nav-right { display: flex; align-items: center; gap: 32px; }
-  .nav-links { display: flex; gap: 28px; }
-  .nav-links a {
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgba(245, 241, 232, 0.7);
-    text-decoration: none;
-    transition: color 0.3s;
-  }
-  .nav-links a:hover { color: var(--gold); }
-  @media (max-width: 800px) { .nav-links { display: none; } }
-
-  .nav-cta {
-    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--cream); text-decoration: none;
-    padding: 10px 20px; border: 1px solid var(--gold);
-    transition: all 0.3s;
-  }
-  .nav-cta:hover { background: var(--gold); color: var(--navy); }
-
-  /* HERO */
-  .hero {
-    background: var(--navy-deep);
-    color: var(--cream);
-    min-height: 100vh;
-    display: flex; align-items: center;
-    position: relative;
-    overflow: hidden;
-    padding-top: 120px;
-  }
-
-  .hero::before {
-    content: ""; position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse at 20% 30%, rgba(212, 168, 67, 0.08), transparent 50%),
-      radial-gradient(ellipse at 80% 70%, rgba(107, 143, 113, 0.06), transparent 50%);
-    pointer-events: none;
-  }
-
-  .hero::after {
-    content: ""; position: absolute; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    pointer-events: none;
-    mix-blend-mode: overlay;
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 80px;
-    align-items: center;
-    position: relative;
-    z-index: 2;
-  }
-  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 60px; } }
-
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 14px;
-    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 32px;
-    font-weight: 500;
-  }
-  .eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
-
-  .hero h1 {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(44px, 6vw, 84px);
-    line-height: 0.98;
-    font-weight: 400;
-    letter-spacing: -0.025em;
-    margin-bottom: 36px;
-    color: var(--cream);
-  }
-  .hero h1 em { font-style: italic; color: var(--gold); font-weight: 300; }
-  .hero h1 .num { font-feature-settings: "ss01"; font-weight: 500; }
-
-  .hero-sub {
-    font-size: 19px;
-    line-height: 1.55;
-    color: rgba(245, 241, 232, 0.78);
-    max-width: 520px;
-    margin-bottom: 48px;
-    font-weight: 300;
-  }
-
-  .cta-primary {
-    display: inline-flex; align-items: center; gap: 16px;
-    background: var(--gold);
-    color: var(--navy-deep);
-    padding: 22px 38px;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    position: relative;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    overflow: hidden;
-    font-family: inherit;
-  }
-  .cta-primary::before {
-    content: ""; position: absolute; inset: 0;
-    background: var(--cream);
-    transform: translateY(100%);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 0;
-  }
-  .cta-primary > * { position: relative; z-index: 1; }
-  .cta-primary:hover::before { transform: translateY(0); }
-  .cta-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -10px rgba(212, 168, 67, 0.4); }
-  .cta-primary svg { transition: transform 0.3s; }
-  .cta-primary:hover svg { transform: translateX(6px); }
-
-  .hero-meta {
-    margin-top: 24px;
-    font-size: 13px;
-    color: var(--gold);
-    letter-spacing: 0.06em;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .pulse {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 0 0 rgba(212, 168, 67, 0.7);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(212, 168, 67, 0.7); }
-    70% { box-shadow: 0 0 0 12px rgba(212, 168, 67, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(212, 168, 67, 0); }
-  }
-
-  .proof-card {
-    background: var(--cream);
-    color: var(--navy-deep);
-    padding: 48px 40px;
-    position: relative;
-    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.5);
-    transform: rotate(1.5deg);
-    transition: transform 0.6s ease;
-  }
-  .proof-card:hover { transform: rotate(0deg) translateY(-4px); }
-  .proof-card::before {
-    content: ""; position: absolute; top: -1px; left: -1px; right: -1px; height: 6px;
-    background: repeating-linear-gradient(90deg, var(--gold) 0 16px, transparent 16px 24px);
-  }
-  .proof-card .stamp {
-    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--ink-soft);
-    margin-bottom: 24px;
-    display: flex; justify-content: space-between;
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .proof-card .big-num {
-    font-family: 'Fraunces', serif;
-    font-size: 64px;
-    line-height: 1;
-    font-weight: 500;
-    color: var(--navy-deep);
-    margin-bottom: 8px;
-    letter-spacing: -0.03em;
-  }
-  .proof-card .big-num em { color: var(--terra); font-style: italic; font-weight: 400; }
-  .proof-card .big-label {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 17px;
-    color: var(--ink-soft);
-    margin-bottom: 32px;
-  }
-  .proof-card .line-item {
-    display: flex; justify-content: space-between;
-    padding: 14px 0;
-    border-top: 1px dashed rgba(27, 42, 74, 0.2);
-    font-size: 14px;
-  }
-  .proof-card .line-item span:last-child { font-weight: 500; color: var(--terra); font-family: 'JetBrains Mono', monospace; }
-  .proof-card .total {
-    margin-top: 12px; padding-top: 18px;
-    border-top: 2px solid var(--navy-deep);
-    display: flex; justify-content: space-between;
-    font-family: 'Fraunces', serif;
-    font-size: 18px;
-    font-weight: 600;
-  }
-  .proof-card .total span:last-child { color: var(--terra); font-family: 'JetBrains Mono', monospace; }
-
-  /* REVEAL */
-  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
-  .reveal.in { opacity: 1; transform: translateY(0); }
-  .reveal.delay-1 { transition-delay: 0.15s; }
-  .reveal.delay-2 { transition-delay: 0.3s; }
-  .reveal.delay-3 { transition-delay: 0.45s; }
-  .reveal.delay-4 { transition-delay: 0.6s; }
-
-  /* SECTION HEADERS */
-  .section-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--gold);
-    margin-bottom: 20px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .section-title {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(36px, 4.5vw, 60px);
-    line-height: 1.02;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    color: var(--navy-deep);
-    max-width: 800px;
-    margin-bottom: 28px;
-  }
-  .section-title em { font-style: italic; color: var(--gold); font-weight: 300; }
-  .section-sub {
-    font-size: 19px;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    max-width: 620px;
-    font-weight: 300;
-  }
-
-  /* TOOLS STRIP */
-  .tools-strip {
-    background: var(--navy-deep);
-    padding: 48px 0;
-    border-bottom: 1px solid var(--line);
-    overflow: hidden;
-  }
-  .tools-strip-label {
-    text-align: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--gold);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-  }
-  .tools-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 16px 36px;
-    color: rgba(245, 241, 232, 0.55);
-    font-family: 'Fraunces', serif;
-    font-size: 19px;
-    font-style: italic;
-  }
-  .tools-grid span { transition: color 0.3s; }
-  .tools-grid span:hover { color: var(--gold); }
-  .tools-grid .dot { color: var(--gold); font-style: normal; }
-
-  /* PROBLEM */
-  .problem { background: var(--paper); }
-  .problem-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    margin-top: 80px;
-    border-top: 1px solid var(--line-soft);
-  }
-  @media (max-width: 800px) { .problem-grid { grid-template-columns: 1fr; } }
-
-  .problem-card {
-    padding: 56px 40px 56px 0;
-    border-right: 1px solid var(--line-soft);
-    border-bottom: 1px solid var(--line-soft);
-    transition: background 0.4s ease;
-  }
-  .problem-card:nth-child(2) { padding-left: 40px; }
-  .problem-card:nth-child(3) { padding-left: 40px; border-right: none; }
-  @media (max-width: 800px) {
-    .problem-card { padding: 48px 0 !important; border-right: none; }
-  }
-  .problem-card:hover { background: var(--cream-warm); }
-
-  .problem-num {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 22px;
-    color: var(--gold);
-    margin-bottom: 24px;
-  }
-  .problem-card h3 {
-    font-family: 'Fraunces', serif;
-    font-size: 26px;
-    line-height: 1.15;
-    font-weight: 500;
-    margin-bottom: 18px;
-    color: var(--navy-deep);
-  }
-  .problem-card p {
-    color: var(--ink-soft);
-    font-size: 16px;
-    line-height: 1.6;
-  }
-
-  /* DELIVERABLE */
-  .deliverable {
-    background: var(--navy-deep);
-    color: var(--cream);
-    position: relative;
-    overflow: hidden;
-  }
-  .deliverable::before {
-    content: ""; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 70% 20%, rgba(212, 168, 67, 0.08), transparent 60%);
-    pointer-events: none;
-  }
-  .deliverable .section-title { color: var(--cream); }
-  .deliverable .section-sub { color: rgba(245, 241, 232, 0.72); }
-
-  .sample-tag {
-    display: inline-block;
-    margin-top: 24px;
-    padding: 8px 16px;
-    border: 1px dashed var(--gold);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--gold);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .deliv-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 60px;
-    position: relative; z-index: 2;
-  }
-  @media (max-width: 900px) { .deliv-grid { grid-template-columns: 1fr; } }
-
-  .deliv-card {
-    background: rgba(245, 241, 232, 0.04);
-    border: 1px solid rgba(212, 168, 67, 0.2);
-    padding: 44px 36px;
-    position: relative;
-    transition: all 0.4s ease;
-    display: flex;
-    flex-direction: column;
-  }
-  .deliv-card:hover {
-    background: rgba(245, 241, 232, 0.08);
-    border-color: var(--gold);
-    transform: translateY(-6px);
-  }
-  .deliv-card .deliv-finding-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--gold);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-  .deliv-card h3 {
-    font-family: 'Fraunces', serif;
-    font-size: 24px;
-    font-weight: 500;
-    margin-bottom: 14px;
-    color: var(--cream);
-    line-height: 1.2;
-  }
-  .deliv-card .deliv-quote {
-    color: rgba(245, 241, 232, 0.72);
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 24px;
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-  }
-  .deliv-card .deliv-impact {
-    margin-top: auto;
-    padding-top: 20px;
-    border-top: 1px dashed rgba(212, 168, 67, 0.3);
-  }
-  .deliv-card .deliv-impact-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: rgba(245, 241, 232, 0.5);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-  .deliv-card .deliv-impact-num {
-    font-family: 'Fraunces', serif;
-    font-size: 32px;
-    font-weight: 500;
-    color: var(--gold);
-    line-height: 1;
-    letter-spacing: -0.02em;
-  }
-  .deliv-card .deliv-impact-num em { font-style: italic; font-weight: 300; }
-
-  .walkthrough-callout {
-    margin-top: 40px;
-    padding: 48px 56px;
-    background: var(--gold);
-    color: var(--navy-deep);
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 40px;
-    align-items: center;
-    position: relative; z-index: 2;
-  }
-  @media (max-width: 700px) {
-    .walkthrough-callout { grid-template-columns: 1fr; padding: 36px 32px; gap: 24px; }
-  }
-  .walkthrough-callout .plus {
-    font-family: 'Fraunces', serif;
-    font-size: 80px;
-    line-height: 1;
-    font-weight: 300;
-    font-style: italic;
-  }
-  .walkthrough-callout h3 {
-    font-family: 'Fraunces', serif;
-    font-size: 28px;
-    font-weight: 500;
-    margin-bottom: 10px;
-    line-height: 1.2;
-  }
-  .walkthrough-callout p {
-    font-size: 16px;
-    line-height: 1.55;
-    max-width: 580px;
-  }
-
-  /* INTEGRATED INSIGHTS */
-  .insights { background: var(--paper); position: relative; }
-  .insights .section-title { max-width: 900px; }
-
-  .insights-intro {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 80px;
-    align-items: end;
-    margin-bottom: 80px;
-  }
-  @media (max-width: 900px) { .insights-intro { grid-template-columns: 1fr; gap: 32px; } }
-
-  .insights-intro .why-matters {
-    border-left: 2px solid var(--gold);
-    padding-left: 28px;
-  }
-  .insights-intro .why-matters .label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--gold);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  .insights-intro .why-matters p {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 18px;
-    line-height: 1.5;
-    color: var(--ink-soft);
-  }
-
-  .insight-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    border-top: 1px solid var(--line-soft);
-  }
-  @media (max-width: 800px) { .insight-list { grid-template-columns: 1fr; } }
-
-  .insight-item {
-    padding: 48px 40px 48px 0;
-    border-bottom: 1px solid var(--line-soft);
-    border-right: 1px solid var(--line-soft);
-    transition: background 0.4s ease, padding 0.4s ease;
-  }
-  .insight-item:nth-child(even) {
-    padding-left: 40px;
-    padding-right: 0;
-    border-right: none;
-  }
-  @media (max-width: 800px) {
-    .insight-item, .insight-item:nth-child(even) {
-      padding: 40px 0;
-      border-right: none;
-    }
-  }
-  .insight-item:hover { background: var(--cream-warm); }
-
-  .insight-tag {
-    display: inline-flex;
-    gap: 8px;
-    margin-bottom: 16px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-  .insight-tag span {
-    padding: 4px 10px;
-    background: rgba(212, 168, 67, 0.12);
-    color: var(--gold-deep);
-    border: 1px solid rgba(212, 168, 67, 0.3);
-  }
-
-  .insight-item h3 {
-    font-family: 'Fraunces', serif;
-    font-size: 26px;
-    font-weight: 500;
-    line-height: 1.2;
-    color: var(--navy-deep);
-    margin-bottom: 16px;
-  }
-  .insight-item p {
-    color: var(--ink-soft);
-    font-size: 15px;
-    line-height: 1.65;
-    margin-bottom: 20px;
-  }
-  .insight-item .impact {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 17px;
-    color: var(--gold-deep);
-    font-weight: 500;
-  }
-
-  /* METHODOLOGY */
-  .method { background: var(--cream); overflow: hidden; }
-
-  .method-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 80px;
-    align-items: center;
-    margin-top: 64px;
-  }
-  @media (max-width: 900px) { .method-grid { grid-template-columns: 1fr; gap: 48px; } }
-
-  .method-content h3 {
-    font-family: 'Fraunces', serif;
-    font-size: 32px;
-    line-height: 1.15;
-    font-weight: 500;
-    color: var(--navy-deep);
-    margin-bottom: 24px;
-  }
-  .method-content h3 em { font-style: italic; color: var(--gold); }
-  .method-content p {
-    color: var(--ink-soft);
-    font-size: 17px;
-    line-height: 1.65;
-    margin-bottom: 20px;
-  }
-
-  .method-diagram {
-    position: relative;
-    padding: 40px;
-    background: var(--paper);
-    border: 1px solid var(--line-soft);
-  }
-  .method-diagram-label {
-    position: absolute;
-    top: -10px; left: 24px;
-    background: var(--cream);
-    padding: 0 12px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--gold-deep);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .method-svg { width: 100%; height: auto; }
-
-  /* SAMPLE */
-  .sample { background: var(--paper); }
-
-  .sample-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: 80px;
-    align-items: center;
-    margin-top: 64px;
-  }
-  @media (max-width: 900px) { .sample-grid { grid-template-columns: 1fr; gap: 48px; } }
-
-  .sample-mockup {
-    aspect-ratio: 3/4;
-    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
-    position: relative;
-    box-shadow: 0 60px 100px -30px rgba(27, 42, 74, 0.5);
-    overflow: hidden;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    text-decoration: none;
-    display: block;
-  }
-  .sample-mockup:hover { transform: translateY(-8px) rotate(-1deg); }
-  .sample-mockup::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px;
-    background: var(--gold);
-  }
-  .sample-mockup-inner {
-    padding: 56px 44px;
-    color: var(--cream);
-    height: 100%;
-    display: flex; flex-direction: column;
-  }
-  .sample-mockup .doc-label {
-    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 24px;
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .sample-mockup .doc-title {
-    font-family: 'Fraunces', serif;
-    font-size: 34px;
-    line-height: 1.05;
-    font-weight: 400;
-    margin-bottom: 4px;
-  }
-  .sample-mockup .doc-title em { font-style: italic; color: var(--gold); }
-  .sample-mockup .doc-sub {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    color: rgba(245, 241, 232, 0.6);
-    font-size: 14px;
-    margin-bottom: 36px;
-  }
-  .sample-mockup .doc-line {
-    height: 1px; background: rgba(212, 168, 67, 0.3); margin: 20px 0;
-  }
-  .sample-mockup .doc-stat {
-    font-family: 'Fraunces', serif;
-    font-size: 44px;
-    color: var(--gold);
-    line-height: 1;
-    font-weight: 500;
-    margin-bottom: 4px;
-  }
-  .sample-mockup .doc-stat-label {
-    font-size: 11px;
-    color: rgba(245, 241, 232, 0.6);
-    letter-spacing: 0.05em;
-    margin-bottom: 24px;
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .sample-mockup .doc-toc {
-    margin-top: auto;
-    border-top: 1px solid rgba(212, 168, 67, 0.2);
-    padding-top: 20px;
-  }
-  .sample-mockup .doc-toc-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    color: rgba(245, 241, 232, 0.5);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  .sample-mockup .doc-toc-item {
-    display: flex; justify-content: space-between;
-    font-size: 11px;
-    color: rgba(245, 241, 232, 0.7);
-    padding: 4px 0;
-    font-family: 'Fraunces', serif;
-  }
-  .sample-mockup .doc-toc-item span:last-child { color: var(--gold); }
-
-  .sample-content h3 {
-    font-family: 'Fraunces', serif;
-    font-size: 38px;
-    line-height: 1.1;
-    font-weight: 400;
-    color: var(--navy-deep);
-    margin-bottom: 24px;
-    letter-spacing: -0.02em;
-  }
-  .sample-content h3 em { font-style: italic; color: var(--gold); }
-  .sample-content p {
-    color: var(--ink-soft);
-    font-size: 17px;
-    line-height: 1.6;
-    margin-bottom: 18px;
-  }
-  .sample-content .disclaimer {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 14px;
-    color: var(--ink-soft);
-    border-left: 2px solid var(--gold);
-    padding-left: 18px;
-    margin: 28px 0 32px;
-  }
-  .cta-secondary {
-    display: inline-flex; align-items: center; gap: 12px;
-    color: var(--navy-deep);
-    text-decoration: none;
-    font-size: 14px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    font-weight: 600;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--navy-deep);
-    transition: all 0.3s;
-  }
-  .cta-secondary:hover { color: var(--gold-deep); border-color: var(--gold-deep); gap: 18px; }
-
-  /* PROCESS */
-  .process { background: var(--navy-deep); color: var(--cream); }
-  .process .section-title { color: var(--cream); }
-
-  .steps-list {
-    margin-top: 80px;
-    border-top: 1px solid rgba(212, 168, 67, 0.2);
-  }
-  .step {
-    padding: 56px 0;
-    border-bottom: 1px solid rgba(212, 168, 67, 0.15);
-    display: grid;
-    grid-template-columns: 100px 1fr 1fr;
-    gap: 48px;
-    align-items: start;
-    transition: padding 0.4s ease;
-  }
-  .step:hover { padding-left: 16px; background: rgba(245, 241, 232, 0.02); }
-  @media (max-width: 800px) {
-    .step { grid-template-columns: 1fr; gap: 12px; padding: 40px 0; }
-  }
-
-  .step-num {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 56px;
-    color: var(--gold);
-    font-weight: 300;
-    line-height: 1;
-  }
-  .step h3 {
-    font-family: 'Fraunces', serif;
-    font-size: 30px;
-    font-weight: 500;
-    color: var(--cream);
-    line-height: 1.15;
-  }
-  .step p {
-    color: rgba(245, 241, 232, 0.7);
-    font-size: 16px;
-    line-height: 1.65;
-  }
-
-  /* COHORT */
-  .cohort { background: var(--cream-warm); position: relative; overflow: hidden; }
-  .cohort::before {
-    content: "";
-    position: absolute;
-    top: -200px; right: -200px;
-    width: 600px; height: 600px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-  .cohort::after {
-    content: "";
-    position: absolute;
-    top: -100px; right: -100px;
-    width: 400px; height: 400px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  .cohort-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 80px;
-    align-items: center;
-    position: relative;
-    z-index: 2;
-  }
-  @media (max-width: 900px) { .cohort-grid { grid-template-columns: 1fr; gap: 48px; } }
-
-  .cohort-content h2 {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(36px, 4.5vw, 56px);
-    line-height: 1.05;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    color: var(--navy-deep);
-    margin-bottom: 28px;
-  }
-  .cohort-content h2 em { font-style: italic; color: var(--gold); }
-  .cohort-content p {
-    color: var(--ink-soft);
-    font-size: 17px;
-    line-height: 1.65;
-    margin-bottom: 18px;
-  }
-
-  .cohort-card {
-    background: var(--navy-deep);
-    color: var(--cream);
-    padding: 48px 44px;
-    position: relative;
-    box-shadow: 0 40px 80px -20px rgba(27, 42, 74, 0.4);
-  }
-  .cohort-card .cohort-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 20px;
-  }
-  .cohort-card h3 {
-    font-family: 'Fraunces', serif;
-    font-size: 32px;
-    line-height: 1.1;
-    font-weight: 400;
-    margin-bottom: 32px;
-  }
-  .cohort-card h3 em { font-style: italic; color: var(--gold); }
-  .cohort-card ul { list-style: none; }
-  .cohort-card li {
-    padding: 18px 0;
-    border-top: 1px dashed rgba(212, 168, 67, 0.25);
-    font-size: 15px;
-    color: rgba(245, 241, 232, 0.85);
-    display: flex; align-items: flex-start; gap: 14px;
-  }
-  .cohort-card li::before {
-    content: "→";
-    color: var(--gold);
-    font-family: 'Fraunces', serif;
-    flex-shrink: 0;
-  }
-  .cohort-card .spots {
-    margin-top: 32px;
-    padding-top: 32px;
-    border-top: 1px solid var(--gold);
-    display: flex; justify-content: space-between; align-items: baseline;
-  }
-  .cohort-card .spots-num {
-    font-family: 'Fraunces', serif;
-    font-size: 56px;
-    color: var(--gold);
-    line-height: 1;
-    font-weight: 500;
-  }
-  .cohort-card .spots-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: rgba(245, 241, 232, 0.7);
-    text-align: right;
-    max-width: 140px;
-    text-transform: uppercase;
-  }
-
-  /* FIT */
-  .fit { background: var(--paper); }
-  .fit-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    margin-top: 80px;
-  }
-  @media (max-width: 800px) { .fit-grid { grid-template-columns: 1fr; } }
-
-  .fit-col { padding: 56px 56px 56px 0; }
-  .fit-col:last-child {
-    padding: 56px 0 56px 56px;
-    border-left: 1px solid var(--line-soft);
-  }
-  @media (max-width: 800px) {
-    .fit-col, .fit-col:last-child {
-      padding: 48px 0;
-      border-left: none;
-      border-top: 1px solid var(--line-soft);
-    }
-    .fit-col:first-child { border-top: none; }
-  }
-
-  .fit-col .fit-label {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 18px;
-    color: var(--gold-deep);
-    margin-bottom: 20px;
-  }
-  .fit-col:last-child .fit-label { color: var(--terra); }
-
-  .fit-col h3 {
-    font-family: 'Fraunces', serif;
-    font-size: 32px;
-    line-height: 1.1;
-    font-weight: 500;
-    color: var(--navy-deep);
-    margin-bottom: 36px;
-  }
-
-  .fit-col ul { list-style: none; }
-  .fit-col li {
-    padding: 18px 0;
-    border-top: 1px solid var(--line-soft);
-    font-size: 16px;
-    color: var(--ink-soft);
-    line-height: 1.5;
-    display: flex; align-items: flex-start; gap: 16px;
-  }
-  .fit-col li::before {
-    content: "✓";
-    color: var(--sage);
-    font-weight: 600;
-    flex-shrink: 0;
-    font-size: 18px;
-  }
-  .fit-col:last-child li::before {
-    content: "×";
-    color: var(--terra);
-    font-size: 22px;
-    line-height: 0.8;
-  }
-
-  /* ABOUT */
-  .about {
-    background: var(--navy-deep);
-    color: var(--cream);
-    position: relative;
-    overflow: hidden;
-  }
-  .about::before {
-    content: ""; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 30% 50%, rgba(212, 168, 67, 0.06), transparent 60%);
-    pointer-events: none;
-  }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 80px;
-    align-items: start;
-    position: relative;
-    z-index: 2;
-  }
-  @media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; gap: 40px; } }
-
-  .about-portrait {
-    aspect-ratio: 3/4;
-    background: linear-gradient(135deg, var(--gold) 0%, var(--terra) 100%);
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.5);
-  }
-  .about-portrait::after {
-    content: "TP";
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Fraunces', serif;
-    font-size: 140px;
-    font-weight: 300;
-    color: rgba(27, 42, 74, 0.4);
-    font-style: italic;
-  }
-
-  .about-content .section-num { color: var(--gold); }
-  .about-content h2 {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(32px, 4vw, 48px);
-    line-height: 1.1;
-    font-weight: 400;
-    color: var(--cream);
-    margin-bottom: 32px;
-  }
-  .about-content h2 em { font-style: italic; color: var(--gold); }
-  .about-content p {
-    color: rgba(245, 241, 232, 0.78);
-    font-size: 17px;
-    line-height: 1.7;
-    margin-bottom: 22px;
-  }
-  .about-content .signature {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 24px;
-    color: var(--gold);
-    margin-top: 32px;
-  }
-
-  /* FAQ */
-  .faq { background: var(--cream); }
-  .faq-list { margin-top: 64px; }
-  .faq-item {
-    border-top: 1px solid var(--line-soft);
-    padding: 32px 0;
-    cursor: pointer;
-  }
-  .faq-item:last-child { border-bottom: 1px solid var(--line-soft); }
-  .faq-q {
-    display: flex; justify-content: space-between; align-items: center;
-    font-family: 'Fraunces', serif;
-    font-size: 22px;
-    font-weight: 500;
-    color: var(--navy-deep);
-    line-height: 1.3;
-  }
-  .faq-q .toggle {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 28px;
-    color: var(--gold-deep);
-    transition: transform 0.4s ease;
-    flex-shrink: 0;
-    margin-left: 24px;
-  }
-  .faq-item.open .toggle { transform: rotate(45deg); }
-  .faq-a {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.5s ease, padding 0.4s ease;
-    color: var(--ink-soft);
-    font-size: 16px;
-    line-height: 1.65;
-  }
-  .faq-item.open .faq-a {
-    max-height: 400px;
-    padding-top: 20px;
-  }
-
-  /* FINAL CTA */
-  .final-cta {
-    background: var(--navy-deep);
-    color: var(--cream);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .final-cta::before {
-    content: ""; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 50%, rgba(212, 168, 67, 0.12), transparent 60%);
-    pointer-events: none;
-  }
-  .final-cta h2 {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(44px, 6vw, 88px);
-    line-height: 1;
-    font-weight: 400;
-    letter-spacing: -0.025em;
-    margin-bottom: 32px;
-    position: relative; z-index: 2;
-  }
-  .final-cta h2 em { font-style: italic; color: var(--gold); }
-  .final-cta p {
-    font-size: 19px;
-    color: rgba(245, 241, 232, 0.72);
-    max-width: 560px;
-    margin: 0 auto 48px;
-    font-weight: 300;
-    position: relative; z-index: 2;
-  }
-  .final-cta .cta-primary { position: relative; z-index: 2; }
-  .final-cta .email-fallback {
-    margin-top: 32px;
-    font-size: 14px;
-    color: rgba(245, 241, 232, 0.6);
-    position: relative; z-index: 2;
-  }
-  .final-cta .email-fallback a { color: var(--gold); text-decoration: none; }
-
-  footer {
-    background: var(--navy-deep);
-    color: rgba(245, 241, 232, 0.5);
-    padding: 48px 0;
-    border-top: 1px solid rgba(212, 168, 67, 0.15);
-    text-align: center;
-    font-size: 13px;
-    letter-spacing: 0.03em;
-  }
-  footer .logo { font-size: 18px; margin-bottom: 12px; display: inline-block; }
-
-  /* MODAL */
-  .modal-overlay {
-    position: fixed; inset: 0;
-    background: rgba(19, 31, 56, 0.85);
-    backdrop-filter: blur(12px);
-    display: none;
-    align-items: center; justify-content: center;
-    z-index: 200;
-    padding: 24px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-  .modal-overlay.open { display: flex; opacity: 1; }
-  .modal {
-    background: var(--cream);
-    max-width: 560px;
-    width: 100%;
-    padding: 56px 48px;
-    position: relative;
-    transform: translateY(20px);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    max-height: 90vh;
-    overflow-y: auto;
-  }
-  .modal-overlay.open .modal { transform: translateY(0); }
-  .modal::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-    background: var(--gold);
-  }
-  .modal h2 {
-    font-family: 'Fraunces', serif;
-    font-size: 32px;
-    line-height: 1.1;
-    color: var(--navy-deep);
-    margin-bottom: 12px;
-    font-weight: 500;
-  }
-  .modal h2 em { font-style: italic; color: var(--gold); }
-  .modal-sub {
-    color: var(--ink-soft);
-    font-size: 15px;
-    margin-bottom: 32px;
-  }
-  .modal .close {
-    position: absolute;
-    top: 20px; right: 24px;
-    background: none; border: none;
-    font-size: 28px;
-    color: var(--ink-soft);
-    cursor: pointer;
-    font-family: 'Fraunces', serif;
-    line-height: 1;
-  }
-  .modal .close:hover { color: var(--terra); }
-
-  .form-group { margin-bottom: 22px; }
-  .form-group label {
-    display: block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--navy-deep);
-    margin-bottom: 8px;
-    font-weight: 600;
-  }
-  .form-group input,
-  .form-group select {
-    width: 100%;
-    padding: 14px 16px;
-    background: var(--paper);
-    border: 1px solid var(--line-soft);
-    font-family: inherit;
-    font-size: 15px;
-    color: var(--navy-deep);
-    transition: border-color 0.3s;
-  }
-  .form-group input:focus,
-  .form-group select:focus {
-    outline: none;
-    border-color: var(--gold);
-  }
-  .modal .cta-primary {
-    width: 100%;
-    justify-content: center;
-    margin-top: 12px;
-  }
-
-  /* STICKY BAR */
-  .sticky-bar {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    background: var(--gold);
-    color: var(--navy-deep);
-    padding: 14px 20px;
-    display: none;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 50;
-    font-size: 13px;
-    font-weight: 600;
-    border-top: 2px solid var(--navy-deep);
-  }
-  .sticky-bar a {
-    background: var(--navy-deep);
-    color: var(--gold);
-    padding: 8px 14px;
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-decoration: none;
-  }
-  @media (max-width: 700px) { .sticky-bar { display: flex; } }
-
-</style>
+<meta property="og:url" content="https://foodfactor.ca/" />
+<meta property="og:image" content="https://foodfactor.ca/assets/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/site.css?v=47e5395b" />
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Food Factor", "url": "https://foodfactor.ca", "email": "tushar@foodfactor.ca", "image": "https://foodfactor.ca/assets/og.jpg", "description": "Food Factor reads your POS, labour, reviews, delivery and reservation data together and finds the money hiding in it. In-person restaurant consulting in Vancouver, BC.", "areaServed": "Greater Vancouver, BC", "address": {"@type": "PostalAddress", "addressLocality": "Vancouver", "addressRegion": "BC", "addressCountry": "CA"}, "founder": {"@type": "Person", "name": "Tushar Pingle"}}</script>
 </head>
-<body>
-
-<nav id="nav">
-  <a href="#top" class="logo">Food <span>Factor</span></a>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<nav id="nav" aria-label="Primary">
+  <a href="/" class="logo" aria-label="Food Factor home">Food <span>Factor</span></a>
   <div class="nav-right">
-    <div class="nav-links">
-      <a href="#deliverable">Deliverable</a>
-      <a href="#insights">Insights</a>
-      <a href="#sample">Sample</a>
-      <a href="#process">Process</a>
-    </div>
-    <a href="#cta" class="nav-cta">Claim a Spot</a>
+    <div class="nav-links"><a href="/services/">Services</a><a href="/sample/">Sample report</a><a href="/about/">About</a><a href="/contact/">Contact</a></div>
+    
+    <a href="/book" class="nav-cta" data-book>Book a call</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg viewBox="0 0 18 18" fill="none"><path d="M1 4h16M1 9h16M1 14h16" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
   </div>
 </nav>
-
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/" aria-current="page">Home</a>
+  <a href="/services/">Services</a><a href="/sample/">Sample report</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+  <a href="/book">Book a call →</a>
+  <div class="mm-contact"><a href="mailto:tushar@foodfactor.ca">tushar@foodfactor.ca</a><br/>Vancouver, BC</div>
+</div>
+<main id="main">
 <section class="hero" id="top">
-  <div class="container">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow reveal">For Vancouver Restaurants</div>
-        <h1 class="reveal delay-1">
-          There's <span class="num">$40,000</span> a year hiding in your POS data. <em>I'll find it in 7 days.</em> Free.
-        </h1>
-        <p class="hero-sub reveal delay-2">
-          The Food Factor Profit Audit. Three findings. Real dollar impact. Delivered in person at your restaurant.
-        </p>
-        <a href="#cta" class="cta-primary reveal delay-3" onclick="openModal(event)">
-          Claim a Founding Audit
-          <svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M1 7H19M19 7L13 1M19 7L13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-        </a>
-        <div class="hero-meta reveal delay-4">
-          <span class="pulse"></span>
-          <span>3 SPOTS REMAINING — VANCOUVER ONLY — THEN $500</span>
-        </div>
-      </div>
-
-      <div class="reveal delay-2">
-        <div class="proof-card">
-          <div class="stamp">
-            <span>SAMPLE FINDING</span>
-            <span>VAN, BC</span>
-          </div>
-          <div class="big-num"><em>$77K+</em></div>
-          <div class="big-label">in recoverable margin — typical audit</div>
-
-          <div class="line-item">
-            <span>Mispriced top sellers</span>
-            <span>−$8.4K</span>
-          </div>
-          <div class="line-item">
-            <span>Slow-day overstaffing</span>
-            <span>−$12K</span>
-          </div>
-          <div class="line-item">
-            <span>Delivery commission leakage</span>
-            <span>−$10.6K</span>
-          </div>
-          <div class="line-item">
-            <span>No-show revenue loss</span>
-            <span>−$45.9K</span>
-          </div>
-          <div class="total">
-            <span>Total opportunity</span>
-            <span>$77K+</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="container">
+<div class="hero-grid">
+<div>
+<div class="eyebrow reveal">Restaurant intelligence · Vancouver</div>
+<h1 class="reveal delay-1">
+There's <span class="num">$40,000</span> a year hiding in your POS data. <em>I'll find it in 7 days.</em>
+</h1>
+<p class="hero-sub reveal delay-2">
+Food Factor reads your sales, labour, reviews, delivery and reservations together, then sits down with your team and shows you exactly where the money is. In person, at your restaurant.
+</p>
+<div class="btn-row reveal delay-3" style="margin-top:0">
+<a href="/book" class="cta-primary" data-book><span>Book a 20-minute call</span><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M1 7H19M19 7L13 1M19 7L13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+<a href="/sample/" class="cta-ghost">See the sample report</a>
+</div>
+<div class="hero-meta reveal delay-4">
+<span class="pulse"></span>
+<span>FOUNDING COHORT — 3 FREE AUDITS — THEN $500</span>
+</div>
+</div>
+<div class="reveal delay-2">
+<div class="proof-card">
+<div class="stamp"><span>SAMPLE FINDING</span><span>VAN, BC</span></div>
+<div class="big-num"><em>$77K+</em></div>
+<div class="big-label">in recoverable margin — sample audit</div>
+<div class="line-item"><span>Mispriced top sellers</span><span>−$8.4K</span></div>
+<div class="line-item"><span>Slow-day overstaffing</span><span>−$12K</span></div>
+<div class="line-item"><span>Delivery commission leakage</span><span>−$10.6K</span></div>
+<div class="line-item"><span>No-show revenue loss</span><span>−$45.9K</span></div>
+<div class="total"><span>Total opportunity</span><span>$77K+</span></div>
+</div>
+</div>
+</div>
+</div>
 </section>
-
 <div class="tools-strip">
   <div class="container">
     <div class="tools-strip-label">Built for restaurants running</div>
@@ -1409,7 +134,7 @@
       <div class="section-num">02 — The Deliverable</div>
       <h2 class="section-title">What lands on your desk <em>in 7 days.</em></h2>
       <p class="section-sub">
-        Three findings. Each tied to a real dollar figure. Below: actual numbers from a recent audit.
+        Three findings. Each tied to a real dollar figure. Below: the three findings from our sample audit.
       </p>
       <div class="sample-tag">↓ Findings shown are from the Coastal Table sample report (illustrative)</div>
     </div>
@@ -1603,7 +328,7 @@
       <div class="section-num">05 — The Standard</div>
     </div>
     <div class="sample-grid">
-      <a href="/sample.pdf" target="_blank" class="sample-mockup reveal">
+      <a href="/sample/" class="sample-mockup reveal" aria-label="Open the sample report">
         <div class="sample-mockup-inner">
           <div class="doc-label">SAMPLE REPORT — ILLUSTRATIVE</div>
           <div class="doc-title">Coastal Table</div>
@@ -1614,24 +339,24 @@
           <div class="doc-stat-label">ANNUAL OPPORTUNITY IDENTIFIED</div>
 
           <div class="doc-toc">
-            <div class="doc-toc-label">// 12 sections / 18 pages</div>
+            <div class="doc-toc-label">// 10 sections / 13 pages</div>
             <div class="doc-toc-item"><span>Executive Summary</span><span>p.2</span></div>
             <div class="doc-toc-item"><span>Revenue & Sales</span><span>p.3</span></div>
             <div class="doc-toc-item"><span>Menu Engineering</span><span>p.5</span></div>
             <div class="doc-toc-item"><span>Labor Optimization</span><span>p.6</span></div>
             <div class="doc-toc-item"><span>Review Intelligence</span><span>p.7</span></div>
-            <div class="doc-toc-item"><span>Integrated Insights</span><span>p.10</span></div>
-            <div class="doc-toc-item"><span>Action Plan</span><span>p.11</span></div>
+            <div class="doc-toc-item"><span>Integrated Insights</span><span>p.11</span></div>
+            <div class="doc-toc-item"><span>Action Plan</span><span>p.12</span></div>
           </div>
         </div>
       </a>
       <div class="sample-content reveal delay-1">
         <h3>What the deliverable <em>actually</em> looks like.</h3>
-        <p>An 18-page report. Twelve sections. Every chart annotated, every finding tied to a recommendation, every recommendation tied to a dollar figure. Same format, same depth, same standard of work I'd deliver to you.</p>
-        <p>Click the cover to open the full PDF.</p>
+        <p>A 13-page report. Ten sections. Every chart annotated, every finding tied to a recommendation, every recommendation tied to a dollar figure. Same format, same depth, same standard of work I'd deliver to you.</p>
+        <p>Click the cover to flip through the pages, or open the full PDF.</p>
         <div class="disclaimer">"Coastal Table Bistro & Bar" is a fictional restaurant created to demonstrate the Food Factor methodology. All names, numbers, and findings are illustrative — but the format and depth are exactly what you'd receive.</div>
-        <a href="/sample.pdf" target="_blank" class="cta-secondary">
-          Read the Full Sample (PDF)
+        <a href="/sample/" class="cta-secondary">
+          See the Sample Report
           <svg width="16" height="12" viewBox="0 0 20 14" fill="none"><path d="M1 7H19M19 7L13 1M19 7L13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
         </a>
       </div>
@@ -1665,17 +390,46 @@
       <div class="step reveal">
         <div class="step-num">iv.</div>
         <h3>You decide what to do</h3>
-        <p>You leave with a one-page action list and the full 18-page PDF. What you do with it is up to you. No retainer pitch unless you ask for one.</p>
+        <p>You leave with a one-page action list and the full PDF report. What you do with it is up to you. No retainer pitch unless you ask for one.</p>
       </div>
     </div>
   </div>
 </section>
 
+<section class="bg-cream" id="services">
+<div class="container">
+<div class="services-teaser">
+<div class="reveal">
+<div class="section-num">07 — The Engagement</div>
+<h2 class="section-title">Start with one audit. <em>Stay for the monthly read.</em></h2>
+</div>
+<div class="reveal delay-1">
+<p class="section-sub">The audit is a complete deliverable on its own. Restaurants that want the same read every month move onto a retainer: a fresh report, an in-person session with your team, and a running action list that gets checked off.</p>
+</div>
+</div>
+<div class="offer-grid reveal">
+<div class="offer feature">
+<div class="tag">One-time · Founding cohort</div>
+<h3>The Profit <em>Audit</em></h3>
+<p>Three findings from your POS, labour and review data, each tied to a dollar figure. Delivered in a 60-minute session at your restaurant.</p>
+<div class="price">Free <small>for three founding restaurants, then $500</small></div>
+<a href="/book" class="cta-primary" data-book><span>Claim a founding audit</span><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M1 7H19M19 7L13 1M19 7L13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+</div>
+<div class="offer">
+<div class="tag">Monthly retainer · 3 tiers</div>
+<h3>Monthly <em>Intelligence</em></h3>
+<p>A branded monthly report and an in-person working session with ownership, FOH and BOH. Scoped to your size, from high-volume cafés to tasting menus.</p>
+<ul><li>Essentials: menu engineering and sales patterns</li><li>Growth: adds labour and full review intelligence</li><li>Premier: every data source, cross-domain, with benchmarking</li></ul>
+<a href="/services/" class="cta-ghost dark">Compare the tiers →</a>
+</div>
+</div>
+</div>
+</section>
 <section class="cohort">
   <div class="container">
     <div class="cohort-grid">
       <div class="cohort-content reveal">
-        <div class="section-num">07 — The Offer</div>
+        <div class="section-num">08 — The Offer</div>
         <h2>Why this is <em>free</em> right now.</h2>
         <p>Food Factor is new. I'm building a Vancouver client base from zero, and the fastest way to do that isn't a louder pitch — it's letting three operators see the work and judge it themselves.</p>
         <p>So I'm giving the first three audits away in exchange for three things: honest feedback, permission to use your audit as an anonymized case study, and one introduction to another operator if the work earns it.</p>
@@ -1702,7 +456,7 @@
 <section class="fit">
   <div class="container">
     <div class="reveal">
-      <div class="section-num">08 — The Fit</div>
+      <div class="section-num">09 — The Fit</div>
       <h2 class="section-title">Be honest with yourself <em>before you book.</em></h2>
     </div>
 
@@ -1732,181 +486,92 @@
 </section>
 
 <section class="about">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-portrait reveal"></div>
-      <div class="about-content reveal delay-1">
-        <div class="section-num">09 — The Person</div>
-        <h2>Who you'd <em>actually</em> be working with.</h2>
-        <p>I'm Tushar Pingle. I built Food Factor because Vancouver's restaurants deserve the same kind of operational intelligence that big chains pay six figures for — delivered by a person who understands the numbers and the room.</p>
-        <p>My background is in data engineering and analytics: building pipelines, modeling operations, finding the signal in messy data. I'm not a restaurant consultant who learned spreadsheets. I'm a data person who fell in love with how restaurants actually work, and I built the tooling to prove it.</p>
-        <p>The audit you'd get is the same work I'd put in front of a Toptable or Glowbal exec. You just happen to be first.</p>
-        <div class="signature">— Tushar</div>
-      </div>
-    </div>
-  </div>
+<div class="container">
+<div class="about-grid">
+<div class="about-portrait reveal" role="img" aria-label="Tushar Pingle"></div>
+<div class="about-content reveal delay-1">
+<div class="section-num">10 — The Person</div>
+<h2>Who you'd <em>actually</em> be working with.</h2>
+<p>I'm Tushar Pingle. I built Food Factor because Vancouver's independent restaurants deserve the same operational intelligence the big groups pay six figures for, delivered by someone who understands both the numbers and the room.</p>
+<p>My background is data engineering and analytics: building pipelines, modelling operations, finding the signal in messy data. I built the tooling behind every Food Factor report myself, and I'm the one who shows up to walk you through it.</p>
+<a href="/about/" class="kicker-link">More about Food Factor →</a>
+</div>
+</div>
+</div>
 </section>
-
 <section class="faq">
-  <div class="container-narrow">
-    <div class="reveal">
-      <div class="section-num">10 — The Questions</div>
-      <h2 class="section-title">Questions you're <em>probably</em> asking.</h2>
-    </div>
-
-    <div class="faq-list">
-      <div class="faq-item reveal" onclick="this.classList.toggle('open')">
-        <div class="faq-q">Is my data safe? <span class="toggle">+</span></div>
-        <div class="faq-a">Yes. Your exports stay on my machine, never get shared, and are deleted after the engagement unless you tell me otherwise. I'll sign an NDA before you send a single file if you want one.</div>
-      </div>
-      <div class="faq-item reveal" onclick="this.classList.toggle('open')">
-        <div class="faq-q">What if I don't have 60 days of clean data? <span class="toggle">+</span></div>
-        <div class="faq-a">30 will do. The findings will be slightly less robust but still real. Send what you have.</div>
-      </div>
-      <div class="faq-item reveal" onclick="this.classList.toggle('open')">
-        <div class="faq-q">Do I have to sign up for the monthly retainer after? <span class="toggle">+</span></div>
-        <div class="faq-a">No. Zero pressure. The audit is a complete deliverable on its own. If the work earns the next conversation, we'll have it. If not, you keep the report and we shake hands.</div>
-      </div>
-      <div class="faq-item reveal" onclick="this.classList.toggle('open')">
-        <div class="faq-q">How is this different from my POS dashboard? <span class="toggle">+</span></div>
-        <div class="faq-a">Your POS shows you what happened. The audit tells you what to do about it — and connects what's happening in sales to what's happening in labor and what your guests are writing online. No POS dashboard does that.</div>
-      </div>
-      <div class="faq-item reveal" onclick="this.classList.toggle('open')">
-        <div class="faq-q">Why should I trust a free audit? <span class="toggle">+</span></div>
-        <div class="faq-a">You shouldn't, on faith. Read the sample report. If the work is good, the work speaks. If it isn't, you've lost a 15-minute file upload and a 60-minute meeting.</div>
-      </div>
-      <div class="faq-item reveal" onclick="this.classList.toggle('open')">
-        <div class="faq-q">I'm part of a hospitality group. Can the audit cover multiple locations? <span class="toggle">+</span></div>
-        <div class="faq-a">The free audit is one location. If you operate a group, email me directly at tushar@foodfactor.ca and we'll talk about a group-level engagement.</div>
-      </div>
-    </div>
-  </div>
+<div class="container-narrow">
+<div class="reveal">
+<div class="section-num">11 — The Questions</div>
+<h2 class="section-title">Questions you're <em>probably</em> asking.</h2>
+</div>
+<div class="faq-list">
+<details class="faq-item reveal"><summary class="faq-q">Is my data safe? <span class="toggle" aria-hidden="true">+</span></summary><div class="faq-a">Yes. Your exports are used only for your report, never shared, and deleted after the engagement unless you ask me to keep them. I'll sign an NDA before you send a single file if you want one. <a href="/privacy/" style="color:var(--gold-deep)">How I handle your data →</a></div></details>
+<details class="faq-item reveal"><summary class="faq-q">What do I actually have to send? <span class="toggle" aria-hidden="true">+</span></summary><div class="faq-a">A sales export from your POS (Square, TouchBistro or Lightspeed all do it in two clicks), a labour or timecard report, and your Google and Yelp links. I send step-by-step export instructions for your exact system. About 15 minutes of your time.</div></details>
+<details class="faq-item reveal"><summary class="faq-q">What if I don't have 60 days of clean data? <span class="toggle" aria-hidden="true">+</span></summary><div class="faq-a">30 days will do. The findings are slightly less robust but still real. Send what you have.</div></details>
+<details class="faq-item reveal"><summary class="faq-q">Do I have to sign up for the monthly retainer after? <span class="toggle" aria-hidden="true">+</span></summary><div class="faq-a">No. The audit is a complete deliverable on its own. If the work earns the next conversation, we'll have it. If not, you keep the report and we shake hands.</div></details>
+<details class="faq-item reveal"><summary class="faq-q">How is this different from my POS dashboard? <span class="toggle" aria-hidden="true">+</span></summary><div class="faq-a">Your POS shows you what happened. The audit tells you what to do about it, and connects sales to labour, to what your guests write online, to what delivery apps really charge. No single dashboard does that.</div></details>
+<details class="faq-item reveal"><summary class="faq-q">I run a group. Can you cover multiple locations? <span class="toggle" aria-hidden="true">+</span></summary><div class="faq-a">Yes. The free audit covers one location. Groups get a cross-venue engagement, including which guests move between your concepts. Book a call or email <a href="mailto:tushar@foodfactor.ca" style="color:var(--gold-deep)">tushar@foodfactor.ca</a>.</div></details>
+</div>
+</div>
 </section>
-
 <section class="final-cta" id="cta">
+<div class="container">
+<div class="reveal">
+<h2>Three founding spots.<br/><em>Then it's $500.</em></h2>
+<p>Twenty minutes on the phone is enough to know if there's money in your data. If there isn't, I'll tell you.</p>
+<a href="/book" class="cta-primary" data-book><span>Book a 20-minute call</span><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M1 7H19M19 7L13 1M19 7L13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+<div class="email-fallback">
+Or reach Tushar directly: <a href="mailto:tushar@foodfactor.ca">tushar@foodfactor.ca</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
   <div class="container">
-    <div class="reveal">
-      <h2>Three spots.<br/><em>Then it's $500.</em></h2>
-      <p>If you've read this far, you already know if it's a fit. Take the spot.</p>
-      <a href="#" class="cta-primary" onclick="openModal(event)">
-        Claim my Founding Audit
-        <svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M1 7H19M19 7L13 1M19 7L13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-      </a>
-      <div class="email-fallback">
-        Or email Tushar directly: <a href="mailto:tushar@foodfactor.ca">tushar@foodfactor.ca</a>
+    <div class="foot-grid">
+      <div>
+        <a href="/" class="logo">Food <span style="color:var(--gold)">Factor</span></a>
+        <p style="margin-top:14px">Restaurant intelligence, delivered in person. POS, labour, reviews, delivery and reservations, read together.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="/services/">Services</a><a href="/sample/">Sample report</a><a href="/about/">About</a><a href="/privacy/">Data &amp; privacy</a>
+      </div>
+      <div>
+        <h4>Talk</h4>
+        <a href="/book">Book a 20-min call</a><a href="mailto:tushar@foodfactor.ca">tushar@foodfactor.ca</a>
+      </div>
+      <div>
+        <h4>Where</h4>
+        <p>Vancouver, BC<br/>Serving Vancouver, Burnaby, Richmond, North Shore and the Tri-Cities. Sessions held at your restaurant.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <div class="logo">Food <span style="color: var(--gold);">Factor</span></div>
-    <div>Restaurant intelligence, in person. Vancouver, BC.</div>
-    <div style="margin-top: 16px; font-size: 12px; opacity: 0.6;">© 2026 Food Factor. Built for restaurants that want to know.</div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Food Factor. Built for restaurants that want to know.</span>
+      <span><a href="/privacy/">Your data stays yours</a></span>
+    </div>
   </div>
 </footer>
-
-<div class="sticky-bar">
-  <span>3 founding spots — free</span>
-  <a href="#" onclick="openModal(event)">Claim →</a>
-</div>
-
-<div class="modal-overlay" id="modal">
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
-    <button class="close" onclick="closeModal()">×</button>
-    <h2>Tell me about your <em>restaurant.</em></h2>
-    <p class="modal-sub">Five fields. Then a 30-minute call to confirm fit.</p>
-
-    <form id="leadForm" onsubmit="handleSubmit(event)">
-      <div class="form-group">
-        <label>Your name</label>
-        <input type="text" name="name" required />
-      </div>
-      <div class="form-group">
-        <label>Restaurant name</label>
-        <input type="text" name="restaurant" required />
-      </div>
-      <div class="form-group">
-        <label>Your role</label>
-        <select name="role" required>
-          <option value="">Select one…</option>
-          <option>Owner</option>
-          <option>GM / General Manager</option>
-          <option>Chef</option>
-          <option>Operations</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Email</label>
-        <input type="email" name="email" required />
-      </div>
-      <div class="form-group">
-        <label>Which POS do you use?</label>
-        <select name="pos" required>
-          <option value="">Select one…</option>
-          <option>Square</option>
-          <option>TouchBistro</option>
-          <option>Lightspeed</option>
-          <option>Other</option>
-          <option>Not sure</option>
-        </select>
-      </div>
-      <button type="submit" class="cta-primary">
-        Continue to Booking
-        <svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M1 7H19M19 7L13 1M19 7L13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-      </button>
+    <button class="close" onclick="closeModal()" aria-label="Close">×</button>
+    <h2 id="modalTitle">Tell me about your <em>restaurant.</em></h2>
+    <p class="modal-sub">Five quick fields, then pick a time. 20 minutes, no pitch deck.</p>
+    <form id="leadForm">
+      <div class="form-group"><label for="f-name">Your name</label><input id="f-name" type="text" name="name" autocomplete="name" required /></div>
+      <div class="form-group"><label for="f-rest">Restaurant name</label><input id="f-rest" type="text" name="restaurant" autocomplete="organization" required /></div>
+      <div class="form-group"><label for="f-role">Your role</label>
+        <select id="f-role" name="role" required><option value="">Select one…</option><option>Owner</option><option>GM / General Manager</option><option>Chef</option><option>Operations</option><option>Other</option></select></div>
+      <div class="form-group"><label for="f-email">Email</label><input id="f-email" type="email" name="email" autocomplete="email" required /></div>
+      <div class="form-group"><label for="f-pos">Which POS do you use?</label>
+        <select id="f-pos" name="pos" required><option value="">Select one…</option><option>Square</option><option>TouchBistro</option><option>Lightspeed</option><option>Other</option><option>Not sure</option></select></div>
+      <button type="submit" class="cta-primary"><span>Choose a time</span>
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M1 7H19M19 7L13 1M19 7L13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></button>
     </form>
   </div>
 </div>
-
-<script>
-  const CALENDLY_URL = "https://calendly.com/tush-pingle/30min";
-
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) nav.classList.add('scrolled');
-    else nav.classList.remove('scrolled');
-  });
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) e.target.classList.add('in');
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
-
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  function openModal(e) {
-    if (e) e.preventDefault();
-    document.getElementById('modal').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeModal() {
-    document.getElementById('modal').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  document.getElementById('modal').addEventListener('click', (e) => {
-    if (e.target.id === 'modal') closeModal();
-  });
-
-  function handleSubmit(e) {
-    e.preventDefault();
-    const formData = new FormData(e.target);
-    const params = new URLSearchParams();
-    params.set('name', formData.get('name'));
-    params.set('email', formData.get('email'));
-    params.set('a1', formData.get('restaurant'));
-    params.set('a2', formData.get('role'));
-    params.set('a3', formData.get('pos'));
-    window.location.href = CALENDLY_URL + '?' + params.toString();
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
-  });
-</script>
-
+<script src="/assets/site.js?v=47e5395b" defer></script>
 </body>
 </html>
